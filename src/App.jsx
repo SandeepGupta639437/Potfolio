@@ -18,6 +18,7 @@ import './App.css'
 const projects = [
   {
     slug: 'printora',
+    repoUrl: 'https://github.com/SandeepGupta639437/PrintOra',
     name: 'Printora',
     category: 'Multiplatform',
     number: '01',
@@ -28,6 +29,7 @@ const projects = [
   },
   {
     slug: 'society-management',
+    repoUrl: 'https://github.com/SandeepGupta639437/CSI-App-Admin-side-',
     name: 'Society Management App',
     category: 'Mobile',
     number: '02',
@@ -38,6 +40,8 @@ const projects = [
   },
   {
     slug: 'resumegen-ai',
+    repoUrl: 'https://github.com/SandeepGupta639437/Resume-Gen-AI',
+    liveUrl: 'https://resume-gen-ai-phi.vercel.app/login',
     name: 'ResumeGen AI',
     category: 'Web',
     number: '03',
@@ -72,7 +76,7 @@ function ProjectDetail({ project }) {
         <div className={`detail-visual detail-visual-${project.visual}`}><ProjectVisual type={project.visual} /></div>
         <div className="detail-copy-grid">
           <section><p className="section-kicker">THE PROJECT</p><h2>Designed around a real workflow.</h2><p>{project.notes}</p></section>
-          <aside><p className="section-kicker">BUILT WITH</p><div className="tech-list">{project.stack.map((item) => <span key={item}>{item}</span>)}</div><a className="detail-next" href={`#project/${projects[(projects.indexOf(project) + 1) % projects.length].slug}`}>Next project <ArrowUpRight size={16} /></a></aside>
+          <aside><p className="section-kicker">BUILT WITH</p><div className="tech-list">{project.stack.map((item) => <span key={item}>{item}</span>)}</div><div className="detail-actions"><a className="detail-repo" href={project.repoUrl} target="_blank" rel="noreferrer"><Code2 size={17} /> View GitHub repo <ArrowUpRight size={15} /></a>{project.liveUrl && <a className="detail-demo" href={project.liveUrl} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15} /></a>}</div><a className="detail-next" href={`#project/${projects[(projects.indexOf(project) + 1) % projects.length].slug}`}>Next project <ArrowUpRight size={16} /></a></aside>
         </div>
       </main>
       <footer className="site-footer section-wrap"><a className="footer-mark" href="#top">SG<span>.</span></a><span>DESIGNED &amp; BUILT BY SANDEEP GUPTA</span><a href="#work">ALL PROJECTS ↑</a><span className="footer-year">© 2026</span></footer>
@@ -160,7 +164,7 @@ function App() {
         <section className="work-section section-wrap" id="work">
           <div className="section-heading"><div><p className="section-kicker">01 / SELECTED WORK</p><h2>Made with intent<span>.</span></h2></div><p className="section-aside">A mix of mobile products and full-stack experiments. Each one started with a real workflow worth improving.</p></div>
           <div className="work-toolbar"><div className="filter-tabs" role="group" aria-label="Filter projects">{filters.map((filter) => <button key={filter} type="button" className={activeFilter === filter ? 'filter-tab is-active' : 'filter-tab'} aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter}</button>)}</div><span className="project-count">0{visibleProjects.length} PROJECTS</span></div>
-          <div className="project-grid">{visibleProjects.map((project) => <a className={`project-card project-${project.visual}`} href={`#project/${project.slug}`} key={project.name} aria-label={`View ${project.name} project`}><div className="project-art"><ProjectVisual type={project.visual} /><span className="project-number">/{project.number}</span></div><div className="project-content"><div className="project-title-row"><div><p className="project-category">{project.category} / SELECTED</p><h3>{project.name}</h3></div><span className="project-open" aria-hidden="true"><ArrowUpRight size={19} /></span></div><p className="project-description">{project.description}</p><div className="tech-list">{project.stack.slice(0, 4).map((item) => <span key={item}>{item}</span>)}</div><span className="view-project">View project <ArrowRight size={15} /></span></div></a>)}</div>
+          <div className="project-grid">{visibleProjects.map((project) => <article className={`project-card project-${project.visual}`} key={project.name}><a className="project-detail-link" href={`#project/${project.slug}`} aria-label={`View ${project.name} case study`}><div className="project-art"><ProjectVisual type={project.visual} /><span className="project-number">/{project.number}</span></div></a><div className="project-content"><div className="project-title-row"><div><p className="project-category">{project.category} / SELECTED</p><h3><a href={`#project/${project.slug}`}>{project.name}</a></h3></div><a className="project-open" href={`#project/${project.slug}`} aria-label={`View ${project.name} project`}><ArrowUpRight size={19} /></a></div><p className="project-description">{project.description}</p><div className="tech-list">{project.stack.slice(0, 4).map((item) => <span key={item}>{item}</span>)}</div><div className="project-actions"><a className="view-project" href={`#project/${project.slug}`}>View case study <ArrowRight size={15} /></a><a className="repo-project" href={project.repoUrl} target="_blank" rel="noreferrer">GitHub repo <ArrowUpRight size={14} /></a></div></div></article>)}</div>
           <div className="work-foot"><span>MORE BUILDS, EXPERIMENTS &amp; CODE</span><a href="https://github.com/SandeepGupta639437" target="_blank" rel="noreferrer">Find me on GitHub <ArrowUpRight size={15} /></a></div>
         </section>
 
